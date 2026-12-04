@@ -16,11 +16,11 @@ X1  Na  Nb  rram    gap_ini=1.367n  tstep=10ps  $ RRAM
 ***Write driver transistors
 *** First sizing trial: reduce the write devices while keeping L unchanged.
 *** This gives us a smaller starting point to compare against the original.
-xM1  Na  WL1 pp  pp  p25    w=1.5u l=0.26u       $ reduced from 2u
-xM2  Nb  WL2  0  0   n25    w=0.75u l=0.26u      $ reduced from 1u
+xM1  Na  WL1 pp  pp  p25    w=1u l=0.26u       $ reduced from 2u
+xM2  Nb  WL2  0  0   n25    w=0.5u l=0.26u      $ reduced from 1u
 
-xM3  Nb  WL2 pp  pp  p25    w=3u  l=0.26u        $ reduced from 4u
-xM4  Na  WL4  0  0   n25    w=1.5u l=0.26u       $ reduced from 2u
+xM3  Nb  WL2 pp  pp  p25    w=2u  l=0.26u        $ reduced from 4u
+xM4  Na  WL4  0  0   n25    w=1u l=0.26u       $ reduced from 2u
 
 ***write driver control logic
 xinv1 pp 0 D DB inv25
