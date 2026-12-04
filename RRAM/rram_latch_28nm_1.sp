@@ -66,6 +66,11 @@ VSE SE 0 PULSE (0 v_dd 20n tr tf 10n 30n)
 .MEASURE TRAN pleak2 AVG power from=181n to=185n
 .MEASURE TRAN Pleak  PARAM='0.5*(pleak1+pleak2)'
 
+***write, read, and total power
+.MEASURE TRAN pwrite AVG power FROM=5n TO=15n
+.MEASURE TRAN pread  AVG power FROM=20n TO=30n
+.MEASURE TRAN ptotal AVG power FROM=0n TO=300n
+
 ***sensing delay
 .MEASURE TRAN ts_lh    TRIG V(SE)  VAL='0.5*v_dd' TD=130n RISE=1 TARG V(q)  VAL='0.5*v_dd' RISE=1
 .MEASURE TRAN ts_hl    TRIG V(SE)  VAL='0.5*v_dd' TD=160n RISE=1 TARG V(q)  VAL='0.5*v_dd' FALL=1
