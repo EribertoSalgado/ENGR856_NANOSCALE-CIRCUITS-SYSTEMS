@@ -29,7 +29,7 @@ The sweep tested:
 3 values for M2
 3 values for M3
 3 values for M4
-```
+
 Total combinations = 3^4 = 81
 
 ENGR856-NANOSCALE-CIRCUITS-SYSTEMS/
