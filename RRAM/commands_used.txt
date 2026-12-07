@@ -1,0 +1,77 @@
+ENGR856 - NANOSCALE CIRCUITS & SYSTEMS
+RRAM Latch Project Commands
+Author: Eriberto Salgado
+
+NAVIGATE TO THE PROJECT FOLDER
+--------------------------------
+cd ENGR856_Nanoscale
+cd RRAM
+ls
+
+LOAD THE SYNOPSYS ENVIRONMENT
+-----------------------------
+csh
+source /packages/synopsys/setup/full_custom.csh
+
+To launch PrimeWave:
+source ./start_primewave.csh
+
+INSPECT THE NETLIST
+-------------------
+cat rram_latch_28nm_Baseline.sp
+grep -nE '^xM[1-4][[:space:]]' rram_latch_28nm_Optimized.sp
+
+EDIT THE NETLIST
+----------------
+vi rram_latch_28nm_Optimized.sp
+
+Save and exit vi:
+:wq
+
+RUN HSPICE
+----------
+hspice -i rram_latch_28nm_Baseline.sp -o rram_latch_28nm_Baseline
+hspice -i rram_latch_28nm_Optimized.sp -o rram_latch_28nm_Optimized
+
+CHECK SIMULATION STATUS
+-----------------------
+grep -nEi "error|warning|job concluded" rram_latch_28nm_Baseline.lis
+grep -nEi "error|warning|job concluded" rram_latch_28nm_Optimized.lis
+
+DISPLAY POWER, LEAKAGE, AND DELAY RESULTS
+-----------------------------------------
+grep -nEi "pwrite|pread|ptotal|pleak|ts_lh|ts_hl|tsense" rram_latch_28nm_Baseline.lis
+grep -nEi "pwrite|pread|ptotal|pleak|ts_lh|ts_hl|tsense" rram_latch_28nm_Optimized.lis
+
+OPEN WAVEFORMS IN WAVEVIEW
+--------------------------
+wv rram_latch_28nm_Baseline.tr0 &
+wv rram_latch_28nm_Optimized.tr0 &
+
+RUN THE PYTHON TRANSISTOR SWEEP
+-------------------------------
+python3 sweep_sizes.py
+
+The script tests 81 transistor-size combinations and creates:
+sweep_results.csv
+sweep_runs/
+
+VIEW SWEEP RESULTS
+------------------
+cat sweep_results.csv
+
+RENAME BASELINE FILES
+---------------------
+foreach f (rram_latch_28nm_1.*)
+    mv "$f" `echo "$f" | sed 's/rram_latch_28nm_1/rram_latch_28nm_Baseline/'`
+end
+
+RENAME OPTIMIZED FILES
+----------------------
+foreach f (rram_latch_28nm_2.*)
+    mv "$f" `echo "$f" | sed 's/rram_latch_28nm_2/rram_latch_28nm_Optimized/'`
+end
+
+VERIFY RENAMED FILES
+--------------------
+ls -d rram_latch_28nm_Baseline.* rram_latch_28nm_Optimized.*
