@@ -31,3 +31,30 @@ The sweep tested:
 3 values for M4
 
 Total combinations = 3^4 = 81
+
+ENGR856-NANOSCALE-CIRCUITS-SYSTEMS/
+├── README.md
+│
+├── RRAM/
+│   ├── rram.va
+│   │
+│   ├── rram_latch_28nm_Baseline.sp
+│   ├── rram_latch_28nm_Optimized.sp
+│   │
+│   ├── rram_latch_28nm_Baseline.lis
+│   ├── rram_latch_28nm_Optimized.lis
+│   │
+│   ├── rram_latch_28nm_Baseline.tr0
+│   ├── rram_latch_28nm_Optimized.tr0
+│   │
+│   ├── sweep_sizes.py
+│   ├── sweep_sizes_snapshot.py
+│   ├── sweep_results.csv
+│   ├── commands_used.txt
+│   │
+│   ├── optimized_wave.png
+│   ├── RRAM latch design.pdf
+│   └── start_primewave.csh
+│
+└── initial_design_files/
+    └── Original files provided for the project
