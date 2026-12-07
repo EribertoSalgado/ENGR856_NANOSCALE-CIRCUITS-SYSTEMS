@@ -1,0 +1,8 @@
+$DATA1 SOURCE='HSPICE' VERSION='O-2018.09-SP1-1 linux64' PARAM_COUNT=0
+.TITLE '***write driver testbench'
+ pleak1           pleak2           pleak            pwrite          
+ pread            ptotal           ts_lh            ts_hl           
+ tsense           temper           alter#          
+  5.299e-09        1.457e-09        3.378e-09        4.925e-04      
+  8.108e-06        8.607e-05        3.401e-11        1.865e-10      
+  1.865e-10         25.0000        1               
