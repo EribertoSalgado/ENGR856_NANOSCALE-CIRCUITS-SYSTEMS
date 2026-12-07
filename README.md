@@ -1,31 +1,33 @@
 # ENGR856 – Nanoscale Circuits and Systems
 
-This repository contains the RRAM latch design, simulation files, and analysis developed for ENGR856: Nanoscale Circuits and Systems.
+This repository contains the RRAM latch design, HSPICE simulation files, Python parameter-sweep script, waveform results, and project documentation developed for ENGR856: Nanoscale Circuits and Systems.
 
-The project focuses on designing, simulating, and improving an RRAM-based latch using a 28 nm technology model.
+The project focuses on designing, simulating, and optimizing a non-volatile RRAM-based latch using a CMOS technology model.
+
+## Project Objectives
+
+The main objectives of this project are to:
+
+- Simulate the provided RRAM latch design
+- Verify the write and read operations
+- Optimize the write-driver transistor sizes
+- Reduce circuit area
+- Reduce leakage and total power
+- Improve sensing delay
+- Confirm that the optimized design maintains reliable RRAM switching
 
 ## Project Status
 
-The designs are currently being evaluated through circuit simulations and parameter sweeps.
+The baseline and optimized latch designs were simulated using HSPICE.
 
-- `rram_latch_28nm_1.sp` – Original RRAM latch design
-- `rram_latch_28nm_2.sp` – Improved and current best design
-- `rram.va` – Verilog-A RRAM device model
-- `sweep_results.csv` – Parameter-sweep simulation results
-- `sweep_sizes.py` – Python script used to analyze design parameters
+A Python script performed a systematic transistor-size sweep by testing different width combinations for the four write-driver transistors, M1–M4.
 
-The `_2` design is currently the preferred version based on the simulation results obtained so far. Additional optimization and validation may still be required.
-
-## Repository Structure
+The sweep tested:
 
 ```text
-ENGR856_NANOSCALE-CIRCUITS-SYSTEMS/
-├── README.md
-├── RRAM/
-│   ├── rram.va
-│   ├── rram_latch_28nm_1.sp
-│   ├── rram_latch_28nm_2.sp
-│   ├── sweep_results.csv
-│   └── sweep_sizes.py
-└── initial_design_files/
-    └── Original files provided for the project
+3 values for M1
+3 values for M2
+3 values for M3
+3 values for M4
+
+Total combinations = 3^4 = 81
