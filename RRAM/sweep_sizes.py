@@ -1,7 +1,8 @@
 """
 RRAM Latch Transistor-Size Sweep
 
-Author: Eriberto Salgado
+Arthur Wang, Dharini Nareshbhai Patel, Eriberto Salgado
+
 Course: ENGR856 - NANOSCALE CIRCUITS & SYSTEMS
 
 Description:
